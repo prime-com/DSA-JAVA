@@ -1,5 +1,5 @@
 package Hashing;
-import java.util.HashMap;
+// import java.util.HashMap;
 
 public class HashingBasics {
     public static void main(String[] args) {
@@ -7,11 +7,11 @@ public class HashingBasics {
 
     //‼️ HashMap basic implementation
 
-    HashMap<String , Integer> Name = new HashMap<>();
+    // HashMap<String , Integer> Name = new HashMap<>();
     
-    Name.put("Tanmay", 21);
+    // Name.put("Tanmay", 21);
 
-    System.out.println(Name.get("Tanmay"));
+    // System.out.println(Name.get("Tanmay"));
 
     //‼️  HashMap basic implementation from array to hashmap
 
@@ -162,6 +162,11 @@ public class HashingBasics {
     //         map.put(arr[i], i);  
     // }
     // return false;
+
+
+    // ComeBack / Revision 
+
+    
 
 
     }

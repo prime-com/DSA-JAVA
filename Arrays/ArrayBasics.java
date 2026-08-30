@@ -5,7 +5,7 @@ public class ArrayBasics {
     public static void main(String[] args) {
         
         // ‼️ DECLARATION AND INITIALIZATION
-         int[] arr = {1,1,10,5,1,1,1,30,40,1,1,1,1,50};
+        //  int[] arr = {1,1,10,5,1,1,1,30,40,1,1,1,1,50};
         
 
         // System.out.println(arr[0]);
