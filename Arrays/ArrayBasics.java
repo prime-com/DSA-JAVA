@@ -1,5 +1,7 @@
 package Arrays;
 
+import java.util.Arrays;
+import java.util.ArrayList;
 
 public class ArrayBasics {
     public static void main(String[] args) {
@@ -482,8 +484,641 @@ public class ArrayBasics {
 // System.out.println(max);
 
 
+// ‼️ lC 3902 
 
+// int[] arr = {5,0,1,4};
+// int k = 3;
+
+// int max = arr[0];
+// int resultIndex = -1;
+
+// for (int i = 0; i < arr.length; i++) {
+   
+//     if (arr[i] > max) {
+//         max = arr[i];
+//     }
+
+//     int min = arr[i];
+//     for (int j = i + 1; j < arr.length; j++) {
+//         if (arr[j] < min) {
+//             min = arr[j];
+//         }
+//     }
+
+   
+//     if (max - min <= k) {
+//         resultIndex = i;
+//         break; 
+//     }
+// }
+
+// System.out.println(resultIndex); 
+
+// ‼️ LC 209 Brute force approach
+// class Solution {
+//     public int minSubArrayLen(int target, int[] nums) {
+//    int length = nums.length +1;
+
+//     for ( int i = 0 ; i < nums.length ; i++) {
+//          int sum = 0;
+//         for ( int j = i ; j < nums.length  ; j++) {
+//             sum += nums[j];
+//          int currLength = j - i +1;
+//         if ( sum >= target && currLength < length ) {  
+//         length = currLength;
+//         }
+//         }
+//     }
+//     if (length == nums.length + 1) {
+//     return 0;
+// }
+
+// return length;
+//     }
+// }
+   
+//‼️ LC 1295 
+// int[] arr = {12,234,2,4,6578};
+// int even_counter = 0;
+
+// for ( int i = 0 ; i < arr.length ; i++ ) {
+// int number = arr[i];
+// int counter = 0;
+
+//   while (number > 0) {
+
+//     number = number / 10;
+//     counter++;
+
+//   }
+//   if ( counter % 2 == 0) {
+// even_counter++;
+//   }
+   
+// }
+
+// System.out.println(even_counter);
+
+
+// LC 1299
+
+//     int[] arr = {17,18,5,4,6,1};
+
+//     for( int i = 0 ; i < arr.length -1; i++) {
+//         int greatest = arr[i+1];
+//         for (int j = i +1 ; j < arr.length ; j++) {
+
+//             if ( arr[j] > greatest ) {
+//                 greatest = arr[j];
+
+//             }
+//         }
+// System.out.println(greatest);
+
+//     }
+// System.out.println("-1");
+
+// ‼️LC 977 
+
+//     int[] arr = {-4,-1,0,3,10}; 
+
+//     int left = 0;
+//     int right = arr.length -1;
+// int[] result = new int[arr.length];
+// int resultIndex = arr.length - 1;
+//    while (left <= right) {
+//     int leftSquare = arr[left] * arr[left];
+// int rightSquare = arr[right] * arr[right];
+
+
+//    if (leftSquare > rightSquare){
+//    result[resultIndex] = leftSquare;
+//     left++;
+//    }
+//    else {
+//    result[resultIndex] = rightSquare;
+//     right--;
+//    }
+//    resultIndex--;
+//    }
+// System.out.println(Arrays.toString(result));
+
+// ‼️ LC 643
+// int[] nums = {1,2,3,0,0,0,1};
+// int k = 4;
+
+// int maxSum = Integer.MIN_VALUE;
+
+//         for (int i = 0; i <= nums.length - k; i++) {
+
+//             int sum = 0;
+
+//             for (int j = i; j < i + k; j++) {
+//                 sum += nums[j];
+//             }
+
+//             if (sum > maxSum) {
+//                 maxSum = sum;
+//             }
+//         }
+
+//        System.out.println((double) maxSum / k);
+
+// ‼️ LC 1343 
+
+//     int[] arr = {2,2,2,2,5,5,5,8};
+//     int k = 3;
+//     int t = 4;
+
+//     int counter = 0;
+//     int sum = 0;
+
+//     for ( int i = 0 ; i < k ; i++) {
+//          sum += arr[i];
+       
+//     }
+//       if ( sum/k >= t) {
+//             counter++;
+//          }
+
+//     for ( int i = k ; i < arr.length ; i++) {
+//         sum = sum - arr[i-k] + arr[i];
+//         if (sum/k >= t) {
+//             counter++;
+//         }
+//     }
+// System.out.println(counter);
+
+// ‼️ LC 713
+
+//     int[] arr = {10,5,2,6};
+
+//     int counter = 0;
+//     int k = 100;
+//     int multiple = 1;
+//     int left = 0;
+   
+//     for ( int i = 0 ; i < arr.length ; i++) {
+//         multiple = multiple * arr[i];
+      
+//        while ( multiple >= k) {
+
+//             multiple = multiple / arr[left];
+//             left++;
+//         }
+//         counter = counter + (i - left + 1);
+       
+//     }
+// System.out.println(counter); 
+
+
+// LC 1342 
+
+// int n = 12; 
+// int num = n;
+
+// int counter = 0;
+// for ( int i = 0 ; i < num ; i++ ) {
+//     if ( n % 2 == 0) {
+//         n = n / 2;
+//         counter++;
+//     }
+//     else {
+//         n = n -1;
+//         counter++;
+//         if ( n == 0) {
+//             break;
+//         }
+//     }
+// }
+// System.out.println(counter);
+
+
+// ⚠️ array in array ‼️ 2D array
+
+// int[] [] arr = { {1,3,2},{2,4,5} , {5,6,7} , {7,8,9}};
+    
+    // for ( int i = 0 ; i < arr.length ; i++) {
+    //     for ( int j = 0 ; j < arr[i].length ; j++) {
+    
+    //         if ( j == 0) {
+    //         System.out.print("start:" + arr[i][j] + " ");
+    //         }
+           
+    //         if ( j == arr[i].length -1 ){
+    //             System.out.println("end:" + arr[i][j]);
+    //         }
+            
+    //         }
+    //     }
+    //⚠️ does the same shiii as above
+
+//         for (int i = 0; i < arr.length; i++) {
+//     System.out.println("Start: " + arr[i][0] + ", End: " + arr[i][arr[i].length - 1]);
+// }
+
+
+// ‼️ LC 56 
+
+// int[] [] arr = { {1,3} , {2,6} , {8,10} , {15,18}};
+// int i = 0;
+
+// int length = arr.length;
+
+// while (i < length - 1) {
+
+//     if (arr[i][1] >= arr[i + 1][0]) {
+
+//         // Find the larger end
+//         if (arr[i + 1][1] > arr[i][1]) {
+//             arr[i][1] = arr[i + 1][1];
+//         }
+
+//         // Remove arr[i + 1] by shifting everything left
+//         for (int j = i + 1; j < length - 1; j++) {
+//             arr[j] = arr[j + 1];
+//         }
+
+//         length--;
+//     }
+//     else {
+//         i++;
+//     }
+// }
+
+// // Print the merged intervals
+// for (int j = 0; j < length; j++) {
+//     System.out.println(Arrays.toString(arr[j]));
+// }
+
+ // ‼️LC 1672
+//     int [] [] arr = { {1,5},{7,3},{3,5}};
+
+//     int maxSum = 0;
+//     for ( int i = 0 ; i < arr.length ; i++) {
+//         int currSum = 0;
+//         for ( int j = 0 ; j < arr[i].length; j++ ) {
+
+//             currSum = currSum + arr[i][j];
+//         }
+//         // System.out.println(currSum);
+//         if (currSum > maxSum) {
+//             maxSum = currSum;
+//         }
+//     }
+// System.out.println(maxSum);
+
+// ‼️ LC 832
+//     int [] [] arr = {{1,0,1,1,0,0,1} , {1,0,0,0}  } ;
+//    for (int i = 0; i < arr.length; i++) {
+
+//     int left = 0;
+//     int right = arr[i].length - 1;
+
+//     while (left < right) {
+
+//         int temp = arr[i][left];
+
+//         arr[i][left] = arr[i][right];
+
+//         arr[i][right] = temp;
+
+//         left++;
+//         right--;
+//     }
+// }
+// for (int i = 0; i < arr.length; i++) {
+//     for (int j = 0; j < arr[i].length; j++) {
+//         if ( arr[i][j] == 0) {
+//             arr[i][j] = 1;
+//         }
+//         else {
+//              arr[i][j] = 0;
+//         }
+//         System.out.print(arr[i][j] + " ");
+//     }
+//     System.out.println();
+
+// }
+
+// ‼️ LC 566 
+// int [] [] arr = {{1,12,2} , {3,4,1} ,{3,4,1}};
+// int r = 1;
+// int c = 9;
+
+// int req = r * c;
+// int got = 0;
+// int index = 0;
+//   for ( int i = 0 ; i < arr.length ; i++) {
+//         for ( int j = 0 ; j < arr[i].length ; j++) {        
+//             got++;  
+//             }    
+//         }
+//          if (got != req) {
+//             System.out.println(arr);
+//            }
+
+//         else {
+//             int[][] result = new int[r][c];
+
+//         for (int i = 0; i < arr.length; i++) {
+//             for (int j = 0; j < arr[i].length; j++) {
+
+//             int row = index / c;
+//             int col = index % c;
+
+//             result[row][col] = arr[i][j];
+//             index++;
+
+//             System.out.println(result[row][col]);
+//         }
+//     }
+
+//            }
+
+
+// ‼️ LC 605
+
+// int [] arr = {0,0,1,0,0 };
+// int n = 2;
+
+//  if ( arr[0] == 0 && arr[1] == 0) {
+//         n -= 1;  
+//         arr[0] = 1; 
+//     }
+
+//     for (int i = 1 ; i < arr.length -1 ; i++) {
+//    if ( arr[i] == 0 && arr[i-1] == 0 && arr[i+1] == 0) {
+//     n -= 1;
+//     arr[i] = 1;
+//    }
+// }
+//   int i = arr.length - 1;
+
+// if (arr[i] == 0 && arr[i-1] == 0) {
+//     n--;
+//     arr[i] = 1;
+// }
+
+//    if ( n <= 0) {
+//     System.out.println("true");
+//    }
+//    else {
+// System.out.println("flase");
+//    }
+
+// ‼️LC 674
+
+// int[] arr = {1,3,5,4,7};
+// int lcis = 1;
+// int curr_lcis = 1;
+// for ( int i = 0 ; i < arr.length -1 ; i++) {
+    
+//     if ( arr[i] < arr[i+1]) {
+//         curr_lcis += 1;
+//     }
+//     else {
+//         curr_lcis = 1;
+//     }
+
+//     if ( curr_lcis >= lcis) {
+//         lcis = curr_lcis;
+//     }
+//     if ( lcis == 0) {
+//         lcis = 1;
+//     }
+// }
+// System.out.println(lcis);
+
+// ‼️ LC 448 (brute force approach)
+
+// int[] arr = {4,3,2,7,8,2,3,1};
+
+// ArrayList<Integer> ans = new ArrayList<>();
+// int n = arr.length ;
+// for ( int i = 1 ; i <= n  ; i++) {
+// boolean found = false;
+//     for ( int j = 0 ; j < arr.length ; j++) {
+//        if (arr[j] == i) {
+//         found = true;
+//         }
+// }
+//  if (!found) {
+//     ans.add(i);
+//         }
+//     }
+// System.out.println(ans);
+
+
+// ‼️ LC 27
+// int [] arr1 = {1,2,3,0,0,0};
+// int m  = 3;
+// int [] arr2 = {2,5,6};
+// int n = 3;
+
+// int i = m - 1;
+// int j = n - 1;
+
+// int k = m + n -1;
+
+// while (i >= 0 && j >= 0 ) {
+//     if (arr1[i] < arr2[j]) {
+//         arr1[k] = arr2[j];
+       
+//         j--;
+//         k--;
+//     }
+//    else if ( arr1[i] >= arr2[j]) {
+//          arr1[k] =arr1[i];
+//         i--;
+//         k--;
+//     }
+// }
+
+// while (j >= 0) {
+//     arr1[k] = arr2[j];
+//     j--;
+//     k--;
+// }
+// System.out.println(Arrays.toString(arr1));
+
+
+
+// ‼️ LC 3727
+
+// int[] nums = {1,2,3};
+
+// for (int i = 0; i < nums.length; i++) {
+//     nums[i] = Math.abs(nums[i]);
+// }
+
+// Arrays.sort(nums);
+
+// int[] result = new int[nums.length];
+//     int k = 0 ;
+// int left = 0;
+// int right = nums.length - 1;
+
+// for (; left < right; left++, right--) {
+    
+
+//     result[k] = nums[right];
+//     k++;
+//     result[k] = nums[left];
+//     k++;
+   
+// }
+// if (left == right) {
+//     result[k] = nums[left];
+// }
+// int sum = 0;
+
+// for (int i = 0; i < result.length; i++) {
+//     int square = result[i] * result[i];
+//     if (i % 2 == 0) {
+//         sum += square;
+//     } else {
+//         sum -= square;
+//     }
+// }
+
+// System.out.println(sum);
+
+// ‼️ LC 3551
+
+// int [] arr = {3,1,2};
+
+
+// int [] narr = Arrays.copyOf(arr, arr.length);
+
+// for ( int i = 0 ; i < arr.length; i++) {
+// int sum = 0;
+// int temp = arr[i];
+// while ( temp > 0) {
+//     int digit = temp % 10;
+//     sum += digit;
+//     temp = temp/10;
+// }
+// narr[i] = sum;
+// System.out.println(sum);
+// }
+//    int max = narr[0];
+//    int min = narr[0];
+// for ( int i = 0 ; i < narr.length; i++) {
  
-}
+//     if (narr[i] > max) {
+//         max = narr[i];
+//     }
+//     if (narr[i] < min) {
+//         min = narr[i];
+//     }
+// }
+// int swap = 0;
+// for (int i = 0; i < narr.length - 1; i++) {
+//     int minIndex = i;
+    
+//     for (int j = i + 1; j < narr.length; j++) {
+//         if (narr[j] < narr[minIndex] || (narr[j] == narr[minIndex] && arr[j] < arr[minIndex])) {
+//             minIndex = j;
+//         }
+//     }
+    
+//     if (minIndex != i) {
+//         int tempSum = narr[i];
+//         narr[i] = narr[minIndex];
+//         narr[minIndex] = tempSum;
+
+//         int tempArr = arr[i];
+//         arr[i] = arr[minIndex];
+//         arr[minIndex] = tempArr;
+        
+//         swap++;
+//     }
+// }
+// System.out.println(swap);
+
+
+// ‼️ LC 1588 ⚠️remaining 
+//     int [] arr = {1,2,3,4,5};
+//     int c_sum = 0;
+//     int total = 0;
+
+//     for ( int i = 0 ; i < arr.length ; i++ ) {
+
+
+//         if (i < 2) {
+//         c_sum = arr[i] + arr[i+1] + arr[i+2] + arr[i+3];
+//         total += c_sum;
+//     System.out.println(c_sum); 
+//     }
+//     }
+//    System.out.println(total);
+
+// Sliding problems
+// int[] arr  = {3,1,0,1,0,1,5};
+// int k = 4;
+// int sum = 0;
+
+// for ( int i = 0 ; i < k ;i++) {
+//     sum = sum + arr[i];
+// }
+// int max = sum;
+// for ( int i = 1 ; i <= arr.length - k; i++) {
+//     sum = sum - arr[i-1] + arr[i + k -1];
+//     if (sum > max) {
+//         max = sum;
+//     }
+// }
+// System.out.println(max);
+
+// int[] arr = {0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1};
+// int left = 0;
+// int zero = 0;
+// int maxLength = 0;
+// int k = 3;
+// for (int right = 0; right < arr.length; right++) {
+//     if (arr[right] == 0) {
+//         zero++;
+//     }
+//     while (zero > k)  {
+//         if (arr[left] == 0) {
+//             zero--;
+//         }
+//         left++;
+//     }
+//     int length = right - left +1;
+//     if (length > maxLength) {
+//         maxLength = length;
+//     }
+// }
+//  System.out.println(maxLength);
+
+// ‼️ LC 11 
+
+int [] height = {1,8,6,2,5,4,8,3,7};
+
+ int left = 0;
+        int right = height.length - 1;
+        int maxArea = 0;
+
+        while (left < right) {
+            int minHeight = Math.min(height[left], height[right]);
+            int distance = right - left;
+            int currArea = minHeight * distance;
+
+            if (currArea > maxArea) {
+                maxArea = currArea;
+            }
+
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+System.out.println(maxArea);;
+
 
 }
+} 
